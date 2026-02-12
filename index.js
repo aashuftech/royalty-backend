@@ -7,7 +7,15 @@ const connectDB = require("./db");
 const app = express();
 
 app.use(express.json());
-app.use(cors());
+
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://royalty-env.vercel.app"
+  ],
+  methods: ["GET", "POST"],
+}));
+
 
 connectDB();
 
