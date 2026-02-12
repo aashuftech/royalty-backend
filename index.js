@@ -14,6 +14,9 @@ connectDB();
 app.use("/authors", require("./routes/authors"));
 app.use("/", require("./routes/withdrawals"));
 
-app.listen(process.env.PORT, () => {
-  console.log("Server running on port", process.env.PORT);
+const PORT = process.env.PORT || 2000;
+
+app.listen(PORT, () => {
+  console.log("Server running on port", PORT);
 });
+
